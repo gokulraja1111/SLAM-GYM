@@ -12,13 +12,8 @@ const auth = require("./middleware/auth");
 dotenv.config();
 
 const app = express();
-const allowedOrigins = [
-  "http://localhost:5173",
-  "https://slam-gym-frontend.onrender.com"
-];
-
 app.use(cors({
-  origin: allowedOrigins,
+  origin: process.env.CLIENT_URL,
   credentials: true
 }));
 
