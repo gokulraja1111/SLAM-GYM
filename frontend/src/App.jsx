@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 import "./App.css";
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+const API = import.meta.env.VITE_API_URL || "https://slam-gym.onrender.com";
 
 const programs = [
   { title: "Strength Training", desc: "Build muscle and develop powerful strength.", icon: "🏋️" },
