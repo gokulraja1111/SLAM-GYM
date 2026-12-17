@@ -46,7 +46,7 @@ function App() {
   async function loadBookings(token = localStorage.getItem("slamToken")) {
     if (!token) return;
     try {
-      const data = await apiRequest("/bookings", { token });
+      const data = await apiRequest("/api/bookings", { token });
       setBookings(data);
     } catch (error) {
       setMessage(error.message);
@@ -54,7 +54,7 @@ function App() {
   }
 
   useEffect(() => {
-    apiRequest("/plans")
+    apiRequest("/api/plans")
       .then(setPlans)
       .catch(() => setMessage("Could not load membership plans. Check that the backend is running."));
   }, []);
@@ -69,7 +69,7 @@ function App() {
     setMessage("");
     try {
       if (mode === "register") {
-        await apiRequest("/auth/register", {
+        await apiRequest("/api/auth/register", {
           method: "POST",
           body: JSON.stringify(form)
         });
@@ -77,7 +77,7 @@ function App() {
         setMode("login");
         setForm({ name: "", email: form.email, password: "" });
       } else {
-        const data = await apiRequest("/auth/login", {
+        const data = await apiRequest("/api/auth/login", {
           method: "POST",
           body: JSON.stringify({ email: form.email, password: form.password })
         });
@@ -105,7 +105,7 @@ function App() {
     }
     setBusy(true);
     try {
-      await apiRequest("/bookings", {
+      await apiRequest("/api/bookings", {
         method: "POST",
         token,
         body: JSON.stringify({ program, bookingDate })
